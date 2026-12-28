@@ -1,0 +1,419 @@
+:root {
+  /* XLR8 Design Tokens (from Figma) */
+  --color-violet: #5b21b6;
+  --color-violet-soft: #c4b5fd;
+  --color-coral: #f97316;
+  --color-ink: #130f26;
+  --color-lavender: #ede9fe;
+  --color-white: #ffffff;
+  --color-on-dark: #faf8ff;
+
+  /* Spacing */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-56: 56px;
+
+  /* Radii */
+  --radius-button: 14px;
+  --radius-phone: 32px;
+  --radius-screen: 24px;
+  --radius-logo: 12px;
+
+  /* Typography */
+  --font-display: "Alexandria", sans-serif;
+  --font-body: "Cairo", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-lavender);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 80px;
+}
+
+/* Header */
+.site-header {
+  background-color: var(--color-violet);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: var(--space-24);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-logo);
+  object-fit: cover;
+  box-shadow: 0 6px 18px 0 rgba(18, 15, 38, 0.55);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--color-white);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, background-color 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-violet-soft);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background-color: var(--color-coral);
+  color: var(--color-ink);
+  border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Typography helpers */
+.lead {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+/* Phone Mockup Frame */
+.phone-frame {
+  flex-shrink: 0;
+  background-color: var(--color-ink);
+  padding: 8px;
+  border-radius: var(--radius-phone);
+}
+
+.phone-screen {
+  width: 264px;
+  height: 572px;
+  border-radius: var(--radius-screen);
+  object-fit: cover;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background-color: var(--color-violet);
+  overflow: hidden;
+}
+
+.hero-bg-decor {
+  position: absolute;
+  left: -40px;
+  top: -20px;
+  width: 760px;
+  height: 760px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-56);
+  padding-block: var(--space-56);
+}
+
+.hero-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  text-align: right;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 1.3;
+  color: var(--color-white);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.hero-note {
+  color: var(--color-white);
+}
+
+/* How It Works Section */
+.how-it-works {
+  background-color: var(--color-lavender);
+}
+
+.how-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-56);
+  padding-block: 88px;
+}
+
+.steps-list {
+  flex: 1 1 0;
+  min-width: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+  text-align: right;
+}
+
+.step-number {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--color-coral);
+}
+
+.step-content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+/* Library and Settings Section */
+.library-settings {
+  background-color: var(--color-white);
+}
+
+.library-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-56);
+  padding-block: 72px;
+}
+
+.library-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  text-align: right;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+/* Download Section */
+.download-section {
+  background-color: var(--color-ink);
+}
+
+.download-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding-block: 72px;
+  text-align: center;
+}
+
+.download-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.4;
+  color: var(--color-on-dark);
+}
+
+.download-meta {
+  color: var(--color-violet-soft);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-lavender);
+}
+
+.footer-note {
+  padding-block: var(--space-32);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+/* Tablet & Mobile Responsive (matches Figma Mobile 390) */
+@media (max-width: 900px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    padding-block: var(--space-56);
+  }
+
+  .hero-copy {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .hero-title {
+    font-size: 40px;
+    line-height: 1.35;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+  }
+
+  .how-inner {
+    flex-direction: column;
+    padding-block: var(--space-56);
+  }
+
+  .steps-list {
+    width: 100%;
+    gap: var(--space-32);
+  }
+
+  .step {
+    gap: var(--space-16);
+  }
+
+  .step-number {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.4;
+  }
+
+  .step-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .library-inner {
+    flex-direction: column;
+    padding-block: 72px;
+  }
+
+  .library-info {
+    width: 100%;
+  }
+
+  .section-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .download-title {
+    font-size: 32px;
+  }
+}
